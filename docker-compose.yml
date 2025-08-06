@@ -1,0 +1,21 @@
+
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: subscription_postgres   
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: subscriptions_db
+    networks:
+      - subscription-network
+
+networks:
+  subscription-network:
+    external: true
+
